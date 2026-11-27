@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANYGLOCK — Retro 2D Platformer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="arcade-shell">
+    <div class="cabinet-frame">
+      <!-- HUD superior en partida -->
+      <header id="hud" class="hud hidden" aria-label="Información de partida">
+        <div class="hud-group">
+          <span class="hud-label">VIDAS</span>
+          <div id="hud-lives" class="hud-lives" aria-live="polite"></div>
+        </div>
+
+        <div class="hud-brand">DANYGLOCK</div>
+
+        <div class="hud-group hud-right">
+          <div class="score-box">
+            <span class="hud-label">PUNTOS</span>
+            <span id="hud-score" class="hud-value">00000</span>
+          </div>
+          <button id="mute-btn" class="icon-btn" type="button" title="Silenciar / Activar música (M)" aria-label="Silenciar o activar audio">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Viewport del juego -->
+      <div class="viewport">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <!-- Pantalla de Título (MENU) -->
+        <section id="menu-screen" class="overlay active" aria-label="Pantalla de inicio">
+          <div class="panel menu-panel">
+            <div class="logo-badge">ARCADE EDITION</div>
+            <h1 class="pixel-logo" aria-label="DANYGLOCK">
+              <span class="logo-main">DANY</span><span class="logo-accent">GLOCK</span>
+            </h1>
+            <p class="tagline">¡Salta, esquiva hoyos y aplasta a los Enanos con Gafas!</p>
+
+            <div class="controls-grid">
+              <div class="control-item">
+                <span class="key-cap">←</span><span class="key-cap">→</span>
+                <span class="key-or">o</span>
+                <span class="key-cap">A</span><span class="key-cap">D</span>
+                <span class="control-desc">Moverse</span>
+              </div>
+              <div class="control-item">
+                <span class="key-cap">ESPACIO</span>
+                <span class="key-or">/</span>
+                <span class="key-cap">W</span>
+                <span class="key-or">/</span>
+                <span class="key-cap">↑</span>
+                <span class="control-desc">Saltar y aplastar</span>
+              </div>
+              <div class="control-item">
+                <span class="key-cap">M</span>
+                <span class="control-desc">Silenciar audio</span>
+              </div>
+            </div>
+
+            <button id="play-btn" class="arcade-btn primary" type="button">JUGAR</button>
+          </div>
+        </section>
+
+        <!-- Pantalla de Game Over -->
+        <section id="gameover-screen" class="overlay" aria-label="Fin del juego">
+          <div class="panel status-panel danger">
+            <h2 class="status-title">GAME OVER</h2>
+            <p class="status-sub">Los Enanos con Gafas tomaron las calles.</p>
+            <div class="final-stats">
+              <div class="stat-row">
+                <span>PUNTUACIÓN FINAL</span>
+                <strong id="gameover-score">0</strong>
+              </div>
+            </div>
+            <button id="retry-btn" class="arcade-btn primary" type="button">REINTENTAR</button>
+          </div>
+        </section>
+
+        <!-- Pantalla de Victoria -->
+        <section id="victory-screen" class="overlay" aria-label="Victoria">
+          <div class="panel status-panel victory">
+            <div class="logo-badge gold">¡NIVEL COMPLETADO!</div>
+            <h2 class="status-title win-title">DANYGLOCK WINS</h2>
+            <p class="status-sub">¡Cruzaste el portal y limpiaste la ciudad!</p>
+            <div class="final-stats">
+              <div class="stat-row">
+                <span>PUNTOS DE NIVEL</span>
+                <strong id="victory-base-score">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>BONUS DE VIDAS</span>
+                <strong id="victory-lives-bonus">0</strong>
+              </div>
+              <div class="stat-row total">
+                <span>TOTAL FINAL</span>
+                <strong id="victory-total-score">0</strong>
+              </div>
+            </div>
+            <button id="play-again-btn" class="arcade-btn primary" type="button">JUGAR DE NUEVO</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
